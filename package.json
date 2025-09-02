@@ -1,0 +1,51 @@
+{
+  "name": "portable-chatbot-widget",
+  "version": "1.0.0",
+  "description": "A completely portable, customizable chatbot widget that can be integrated into any website with just a few lines of code.",
+  "main": "chatbot-widget.js",
+  "scripts": {
+    "build": "echo 'No build step needed - pure vanilla JavaScript'",
+    "test": "echo 'Open demo.html in browser to test'",
+    "demo": "python -m http.server 8000 && open http://localhost:8000/demo.html"
+  },
+  "keywords": [
+    "chatbot",
+    "widget",
+    "portable",
+    "javascript",
+    "vanilla",
+    "ai",
+    "assistant",
+    "chat",
+    "bot",
+    "website",
+    "integration",
+    "responsive",
+    "mobile",
+    "customizable"
+  ],
+  "author": "Ayush Shrivastava",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ayushshrivastava1292/chatbot-generator.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ayushshrivastava1292/chatbot-generator/issues"
+  },
+  "homepage": "https://github.com/ayushshrivastava1292/chatbot-generator#readme",
+  "files": [
+    "chatbot-widget.js",
+    "demo.html",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=12.0.0"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead"
+  ]
+}
+

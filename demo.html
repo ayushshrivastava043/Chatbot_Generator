@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 Portable Chatbot Widget Demo</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: white;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+        
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .demo-section {
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .demo-section h2 {
+            color: #ffd700;
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+        
+        .code-block {
+            background: rgba(0,0,0,0.8);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            overflow-x: auto;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .code-block code {
+            color: #00ffee;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        
+        .example-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .example-card {
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            padding: 20px;
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .example-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.15);
+        }
+        
+        .example-card h3 {
+            color: #ffd700;
+            margin-bottom: 15px;
+        }
+        
+        .example-card p {
+            margin-bottom: 15px;
+            opacity: 0.9;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #00ffee, #00bfff);
+            color: #000;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,255,238,0.4);
+        }
+        
+        .features-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .features-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .features-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .feature-icon {
+            width: 20px;
+            height: 20px;
+            background: #00ffee;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: #000;
+        }
+        
+        .avatar-showcase {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .avatar-item {
+            text-align: center;
+            padding: 15px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .avatar-item img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin-bottom: 10px;
+            background: #333;
+        }
+        
+        .avatar-item span {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 Portable Chatbot Widget</h1>
+            <p>One file, any website, infinite possibilities!</p>
+        </div>
+        
+        <div class="demo-section">
+            <h2>✨ Features</h2>
+            <ul class="features-list">
+                <li><span class="feature-icon">✓</span> <strong>Portable:</strong> Single JavaScript file, works anywhere</li>
+                <li><span class="feature-icon">✓</span> <strong>Flexible:</strong> Any avatar type, any position, any theme</li>
+                <li><span class="feature-icon">✓</span> <strong>Responsive:</strong> Works perfectly on all devices</li>
+                <li><span class="feature-icon">✓</span> <strong>Customizable:</strong> Colors, messages, behaviors</li>
+                <li><span class="feature-icon">✓</span> <strong>No Dependencies:</strong> Pure vanilla JavaScript</li>
+                <li><span class="feature-icon">✓</span> <strong>Professional:</strong> Clean API, easy to integrate</li>
+            </ul>
+        </div>
+        
+        <div class="demo-section">
+            <h2>🎯 Quick Start</h2>
+            <p>Add this to any website and you'll have a chatbot!</p>
+            
+            <div class="code-block">
+                <code>
+&lt;!-- Add this to your website --&gt;<br>
+&lt;script src="chatbot-widget.js"&gt;&lt;/script&gt;<br>
+&lt;script&gt;<br>
+&nbsp;&nbsp;new ChatbotWidget({<br>
+&nbsp;&nbsp;&nbsp;&nbsp;avatarType: 'robot',<br>
+&nbsp;&nbsp;&nbsp;&nbsp;position: 'bottom-right'<br>
+&nbsp;&nbsp;});<br>
+&lt;/script&gt;
+                </code>
+            </div>
+        </div>
+        
+        <div class="demo-section">
+            <h2>🤖 Avatar Types</h2>
+            <p>Choose from various avatar types or create your own!</p>
+            
+            <div class="avatar-showcase">
+                <div class="avatar-item">
+                    <div style="width:80px;height:80px;background:#00ffee;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2rem;">🤖</div>
+                    <span>Assistant</span>
+                </div>
+                <div class="avatar-item">
+                    <div style="width:80px;height:80px;background:#ff6b6b;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2rem;">⚙️</div>
+                    <span>Robot</span>
+                </div>
+                <div class="avatar-item">
+                    <div style="width:80px;height:80px;background:#8a2be2;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2rem;">👽</div>
+                    <span>Alien</span>
+                </div>
+                <div class="avatar-item">
+                    <div style="width:80px;height:80px;background:#000;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2rem;">🥷</div>
+                    <span>Ninja</span>
+                </div>
+                <div class="avatar-item">
+                    <div style="width:80px;height:80px;background:#22c55e;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2rem;">🛒</div>
+                    <span>Shopping</span>
+                </div>
+                <div class="avatar-item">
+                    <div style="width:80px;height:80px;background:#3b82f6;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2rem;">✍️</div>
+                    <span>Writer</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="demo-section">
+            <h2>📱 Position Options</h2>
+            <p>Place your chatbot anywhere on the screen!</p>
+            
+            <div class="example-grid">
+                <div class="example-card">
+                    <h3>Bottom Right</h3>
+                    <p>Default position, perfect for most websites</p>
+                    <div class="code-block">
+                        <code>position: 'bottom-right'</code>
+                    </div>
+                </div>
+                <div class="example-card">
+                    <h3>Bottom Left</h3>
+                    <p>Alternative bottom placement</p>
+                    <div class="code-block">
+                        <code>position: 'bottom-left'</code>
+                    </div>
+                </div>
+                <div class="example-card">
+                    <h3>Center Right</h3>
+                    <p>Centered vertically on the right</p>
+                    <div class="code-block">
+                        <code>position: 'center-right'</code>
+                    </div>
+                </div>
+                <div class="example-card">
+                    <h3>Top Right</h3>
+                    <p>Top corner placement</p>
+                    <div class="code-block">
+                        <code>position: 'top-right'</code>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="demo-section">
+            <h2>🎨 Advanced Examples</h2>
+            <p>See how powerful and flexible this widget is!</p>
+            
+            <div class="example-grid">
+                <div class="example-card">
+                    <h3>E-commerce Bot</h3>
+                    <p>Perfect for online stores</p>
+                    <div class="code-block">
+                        <code>
+new ChatbotWidget({<br>
+&nbsp;&nbsp;avatarType: 'shopping',<br>
+&nbsp;&nbsp;avatarName: 'Shopping Assistant',<br>
+&nbsp;&nbsp;welcomeMessage: 'Hi! I can help you find products! 🛒',<br>
+&nbsp;&nbsp;avatarColor: '#22c55e'<br>
+});
+                        </code>
+                    </div>
+                </div>
+                
+                <div class="example-card">
+                    <h3>Blog Helper</h3>
+                    <p>Great for content websites</p>
+                    <div class="code-block">
+                        <code>
+new ChatbotWidget({<br>
+&nbsp;&nbsp;avatarType: 'writer',<br>
+&nbsp;&nbsp;avatarName: 'Writing Assistant',<br>
+&nbsp;&nbsp;welcomeMessage: 'Hello! Ask me about writing tips! ✍️',<br>
+&nbsp;&nbsp;avatarColor: '#3b82f6'<br>
+});
+                        </code>
+                    </div>
+                </div>
+                
+                <div class="example-card">
+                    <h3>Portfolio Ninja</h3>
+                    <p>Cool for personal websites</p>
+                    <div class="code-block">
+                        <code>
+new ChatbotWidget({<br>
+&nbsp;&nbsp;avatarType: 'ninja',<br>
+&nbsp;&nbsp;avatarName: 'Portfolio Ninja',<br>
+&nbsp;&nbsp;welcomeMessage: 'Yo! I\'m your portfolio ninja! 🥷',<br>
+&nbsp;&nbsp;avatarColor: '#000000'<br>
+});
+                        </code>
+                    </div>
+                </div>
+                
+                <div class="example-card">
+                    <h3>Custom Avatar</h3>
+                    <p>Use your own image</p>
+                    <div class="code-block">
+                        <code>
+new ChatbotWidget({<br>
+&nbsp;&nbsp;avatarType: 'custom',<br>
+&nbsp;&nbsp;avatarImage: 'your-avatar.gif',<br>
+&nbsp;&nbsp;avatarName: 'Custom Bot',<br>
+&nbsp;&nbsp;avatarColor: '#ff6b6b'<br>
+});
+                        </code>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="demo-section">
+            <h2>🔧 Configuration Options</h2>
+            <p>Full list of all available options</p>
+            
+            <div class="code-block">
+                <code>
+new ChatbotWidget({<br>
+&nbsp;&nbsp;// Avatar Configuration<br>
+&nbsp;&nbsp;avatarType: 'assistant',           // Type of avatar<br>
+&nbsp;&nbsp;avatarName: 'AI Assistant',      // Name of the bot<br>
+&nbsp;&nbsp;avatarImage: 'avatar.gif',       // Image URL<br>
+&nbsp;&nbsp;avatarColor: '#00ffee',          // Theme color<br>
+<br>
+&nbsp;&nbsp;// Position Configuration<br>
+&nbsp;&nbsp;position: 'bottom-right',        // Screen position<br>
+&nbsp;&nbsp;offsetX: 20,                     // Horizontal offset<br>
+&nbsp;&nbsp;offsetY: 20,                     // Vertical offset<br>
+<br>
+&nbsp;&nbsp;// Theme Configuration<br>
+&nbsp;&nbsp;theme: 'dark',                   // Theme style<br>
+&nbsp;&nbsp;customCSS: null,                 // Custom CSS<br>
+<br>
+&nbsp;&nbsp;// Functionality<br>
+&nbsp;&nbsp;apiEndpoint: null,               // AI API endpoint<br>
+&nbsp;&nbsp;welcomeMessage: 'Hello!',        // Welcome message<br>
+&nbsp;&nbsp;placeholderText: 'Type...',      // Input placeholder<br>
+<br>
+&nbsp;&nbsp;// Callbacks<br>
+&nbsp;&nbsp;onMessage: null,                 // Message handler<br>
+&nbsp;&nbsp;onOpen: null,                    // Open handler<br>
+&nbsp;&nbsp;onClose: null,                   // Close handler<br>
+<br>
+&nbsp;&nbsp;// Advanced Options<br>
+&nbsp;&nbsp;autoOpen: false,                 // Auto-open chat<br>
+&nbsp;&nbsp;typingSpeed: 50,                 // Typing speed<br>
+&nbsp;&nbsp;bubbleTimeout: 8000              // Bubble timeout<br>
+});
+                </code>
+            </div>
+        </div>
+        
+        <div class="demo-section">
+            <h2>📚 API Methods</h2>
+            <p>Control your chatbot programmatically</p>
+            
+            <div class="example-grid">
+                <div class="example-card">
+                    <h3>Open Chat</h3>
+                    <p>Programmatically open the chat</p>
+                    <div class="code-block">
+                        <code>chatbot.open();</code>
+                    </div>
+                </div>
+                
+                <div class="example-card">
+                    <h3>Close Chat</h3>
+                    <p>Programmatically close the chat</p>
+                    <div class="code-block">
+                        <code>chatbot.close();</code>
+                    </div>
+                </div>
+                
+                <div class="example-card">
+                    <h3>Send Message</h3>
+                    <p>Send a message programmatically</p>
+                    <div class="code-block">
+                        <code>chatbot.sendMessage('Hello!');</code>
+                    </div>
+                </div>
+                
+                <div class="example-card">
+                    <h3>Update Config</h3>
+                    <p>Change settings on the fly</p>
+                    <div class="code-block">
+                        <code>chatbot.updateConfig({<br>&nbsp;&nbsp;avatarColor: '#ff0000'<br>});</code>
+                    </div>
+                </div>
+                
+                <div class="example-card">
+                    <h3>Destroy Widget</h3>
+                    <p>Remove the chatbot completely</p>
+                    <div class="code-block">
+                        <code>chatbot.destroy();</code>
+                    </div>
+                </div>
+                
+                <div class="example-card">
+                    <h3>Check Status</h3>
+                    <p>Check if chat is open</p>
+                    <div class="code-block">
+                        <code>if (chatbot.isChatOpen()) {<br>&nbsp;&nbsp;console.log('Chat is open!');<br>}</code>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="demo-section">
+            <h2>🚀 Download & Use</h2>
+            <p>Get started with your own portable chatbot!</p>
+            
+            <div style="text-align: center; margin: 30px 0;">
+                <a href="chatbot-widget.js" download class="btn" style="margin: 10px;">📥 Download Widget</a>
+                <a href="https://github.com/yourusername/chatbot-generator" target="_blank" class="btn" style="margin: 10px;">📚 View on GitHub</a>
+            </div>
+            
+            <div class="code-block">
+                <code>
+&lt;!-- 1. Download chatbot-widget.js --&gt;<br>
+&lt;!-- 2. Upload to your server or CDN --&gt;<br>
+&lt;!-- 3. Add this code to your website --&gt;<br>
+&lt;script src="path/to/chatbot-widget.js"&gt;&lt;/script&gt;<br>
+&lt;script&gt;<br>
+&nbsp;&nbsp;const chatbot = new ChatbotWidget({<br>
+&nbsp;&nbsp;&nbsp;&nbsp;avatarType: 'robot',<br>
+&nbsp;&nbsp;&nbsp;&nbsp;position: 'bottom-right',<br>
+&nbsp;&nbsp;&nbsp;&nbsp;avatarColor: '#ff6b6b',<br>
+&nbsp;&nbsp;&nbsp;&nbsp;welcomeMessage: 'Hello! I\'m your AI assistant! 🚀'<br>
+&nbsp;&nbsp;});<br>
+&lt;/script&gt;
+                </code>
+            </div>
+        </div>
+        
+        <div class="demo-section">
+            <h2>💡 Pro Tips</h2>
+            <ul class="features-list">
+                <li><span class="feature-icon">💡</span> <strong>Multiple Bots:</strong> Create multiple chatbots on the same page with different configurations</li>
+                <li><span class="feature-icon">💡</span> <strong>Dynamic Updates:</strong> Change avatar, color, or position based on user actions</li>
+                <li><span class="feature-icon">💡</span> <strong>Integration:</strong> Connect with real AI APIs for intelligent responses</li>
+                <li><span class="feature-icon">💡</span> <strong>Analytics:</strong> Track user interactions with the chatbot</li>
+                <li><span class="feature-icon">💡</span> <strong>Localization:</strong> Support multiple languages with custom messages</li>
+                <li><span class="feature-icon">💡</span> <strong>Accessibility:</strong> Add ARIA labels and keyboard navigation</li>
+            </ul>
+        </div>
+    </div>
+    
+    <!-- Demo Chatbot -->
+    <script src="chatbot-widget.js"></script>
+    <script>
+        // Create a demo chatbot
+        const demoChatbot = new ChatbotWidget({
+            avatarType: 'assistant',
+            avatarName: 'Demo Bot',
+            avatarImage: 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgdmlld0JveD0iMCAwIDIwMCAyMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiBmaWxsPSIjMDBmZmVlIi8+Cjx0ZXh0IHg9IjEwMCIgeT0iMTIwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iODAiIGZpbGw9IiMwMDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPvCfkqE8L3RleHQ+Cjwvc3ZnPgo=',
+            avatarColor: '#00ffee',
+            welcomeMessage: 'Hi! I\'m the demo bot. Click me to chat! 🚀',
+            position: 'bottom-left',
+            autoOpen: false
+        });
+        
+        // Add some interactive examples
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add click handlers to example cards
+            const exampleCards = document.querySelectorAll('.example-card');
+            exampleCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    // Update demo chatbot based on clicked example
+                    const title = this.querySelector('h3').textContent;
+                    if (title.includes('E-commerce')) {
+                        demoChatbot.updateConfig({
+                            avatarType: 'shopping',
+                            avatarColor: '#22c55e',
+                            welcomeMessage: 'Hi! I can help you find products! 🛒'
+                        });
+                    } else if (title.includes('Blog')) {
+                        demoChatbot.updateConfig({
+                            avatarType: 'writer',
+                            avatarColor: '#3b82f6',
+                            welcomeMessage: 'Hello! Ask me about writing tips! ✍️'
+                        });
+                    } else if (title.includes('Portfolio')) {
+                        demoChatbot.updateConfig({
+                            avatarType: 'ninja',
+                            avatarColor: '#000000',
+                            welcomeMessage: 'Yo! I\'m your portfolio ninja! 🥷'
+                        });
+                    }
+                    
+                    // Show a message
+                    alert(`Demo chatbot updated to: ${title}`);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+
